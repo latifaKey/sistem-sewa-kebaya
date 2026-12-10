@@ -76,7 +76,7 @@ export function CatalogView({ kebayas, onSelectKebaya, onBackToHome }) {
               type="text"
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
-              placeholder="Cari nama dress, kode, warna (cth: IV001, Dusty Pink, Kutubaru)..."
+              placeholder="Cari nama baju, kode, warna (cth: JBQ-02, Maroon, Adat Minang)..."
               className="w-full pl-11 pr-4 py-3 bg-white rounded-2xl border border-[#E4D2D8] text-sm focus:outline-hidden focus:ring-1 focus:ring-[#7A1C30] focus:border-[#7A1C30] shadow-2xs"
             />
           </div>
@@ -103,7 +103,7 @@ export function CatalogView({ kebayas, onSelectKebaya, onBackToHome }) {
         </div>
 
         {/* Category Pills */}
-        <div className="flex items-center gap-2 overflow-x-auto pb-2 scrollbar-none">
+        <div className="flex items-center gap-2 overflow-x-auto pb-2 no-scrollbar -mx-4 px-4 sm:mx-0 sm:px-0">
           {CATEGORIES.map(cat => (
             <button
               key={cat}
@@ -121,22 +121,20 @@ export function CatalogView({ kebayas, onSelectKebaya, onBackToHome }) {
 
       </div>
 
-      {/* Kebaya Cards Grid matching frame_00 and frame_11 */}
+      {/* Kebaya Cards Grid (2-col Boutique Mobile, 4-col Desktop) */}
       {filteredKebayas.length > 0 ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
           {filteredKebayas.map((kebaya) => {
             const isMaintenance = kebaya.status === 'Maintenance';
 
             return (
               <div
                 key={kebaya.id}
-                className="group bg-white rounded-3xl overflow-hidden border border-[#ECD9DF] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col"
+                onClick={() => onSelectKebaya(kebaya)}
+                className="group bg-white rounded-2xl sm:rounded-3xl overflow-hidden border border-[#ECD9DF] shadow-xs hover:shadow-xl transition-all duration-300 flex flex-col cursor-pointer"
               >
                 {/* Image Container with Badges */}
-                <div 
-                  onClick={() => onSelectKebaya(kebaya)}
-                  className="relative aspect-3/4 overflow-hidden bg-stone-100 cursor-pointer"
-                >
+                <div className="relative aspect-3/4 overflow-hidden bg-stone-100">
                   <img
                     src={kebaya.images[0]}
                     alt={kebaya.name}
@@ -144,23 +142,23 @@ export function CatalogView({ kebayas, onSelectKebaya, onBackToHome }) {
                   />
 
                   {/* Badges — Frosted Glass Boutique Style */}
-                  <div className="absolute top-3 left-3 right-3 flex flex-wrap items-center gap-1.5">
+                  <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 flex flex-wrap items-center gap-1">
                     {isMaintenance && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-widest bg-white/80 backdrop-blur-md text-amber-800 border border-white/60 shadow-2xs">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-medium uppercase tracking-wider sm:tracking-widest bg-white/85 backdrop-blur-md text-amber-800 border border-white/60 shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-amber-500" />
                         Maintenance
                       </span>
                     )}
 
                     {!isMaintenance && kebaya.isNew && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-widest bg-white/80 backdrop-blur-md text-stone-700 border border-white/60 shadow-2xs">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-medium uppercase tracking-wider sm:tracking-widest bg-white/85 backdrop-blur-md text-stone-700 border border-white/60 shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-emerald-500/80" />
                         New In
                       </span>
                     )}
 
                     {kebaya.timesRented >= 30 && (
-                      <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-medium uppercase tracking-widest bg-white/80 backdrop-blur-md text-[#7A1C30] border border-white/60 shadow-2xs">
+                      <span className="inline-flex items-center gap-1 px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full text-[9px] sm:text-[10px] font-medium uppercase tracking-wider sm:tracking-widest bg-white/85 backdrop-blur-md text-[#7A1C30] border border-white/60 shadow-2xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#9E3B50]/80" />
                         Favorite
                       </span>
@@ -168,12 +166,12 @@ export function CatalogView({ kebayas, onSelectKebaya, onBackToHome }) {
                   </div>
 
                   {/* Size chip */}
-                  <div className="absolute bottom-3 right-3 bg-stone-900/80 backdrop-blur-xs text-white text-[11px] px-2.5 py-1 rounded-full font-medium">
+                  <div className="absolute bottom-2 right-2 sm:bottom-3 sm:right-3 bg-stone-900/75 backdrop-blur-xs text-white text-[10px] sm:text-[11px] px-2 py-0.5 sm:px-2.5 sm:py-1 rounded-full font-medium">
                     LD {kebaya.measurements.bust} cm
                   </div>
 
-                  {/* Hover Quick View Overlay */}
-                  <div className="absolute inset-0 bg-[#7A1C30]/20 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                  {/* Hover Quick View Overlay (Desktop) */}
+                  <div className="hidden sm:flex absolute inset-0 bg-[#7A1C30]/20 opacity-0 group-hover:opacity-100 transition-opacity items-center justify-center">
                     <span className="bg-white text-[#7A1C30] font-semibold text-xs px-4 py-2 rounded-full shadow-lg flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-transform">
                       <Eye className="w-3.5 h-3.5" />
                       Lihat Detail Kebaya
@@ -181,44 +179,46 @@ export function CatalogView({ kebayas, onSelectKebaya, onBackToHome }) {
                   </div>
                 </div>
 
-                {/* Card Content matching video frame 00 */}
-                <div className="p-5 flex-1 flex flex-col justify-between">
+                {/* Card Content */}
+                <div className="p-3 sm:p-5 flex-1 flex flex-col justify-between">
                   <div>
-                    <div className="flex items-center justify-between text-[11px] text-stone-500 mb-1">
-                      <span>by {kebaya.brand} | {kebaya.code}</span>
-                      <span className="capitalize">{kebaya.category}</span>
+                    <div className="flex items-center justify-between gap-1 text-[10px] sm:text-[11px] text-stone-500 mb-0.5 sm:mb-1">
+                      <span className="font-mono text-[#7A1C30] font-semibold truncate">{kebaya.code}</span>
+                      <span className="capitalize truncate text-stone-400">{kebaya.category}</span>
                     </div>
 
-                    <h3 
-                      onClick={() => onSelectKebaya(kebaya)}
-                      className="font-serif text-lg font-bold text-stone-900 group-hover:text-[#7A1C30] transition-colors cursor-pointer line-clamp-1"
-                    >
+                    <h3 className="font-serif text-sm sm:text-lg font-bold text-stone-900 group-hover:text-[#7A1C30] transition-colors line-clamp-2 sm:line-clamp-1 leading-snug">
                       {kebaya.name}
                     </h3>
 
-                    <p className="text-xs text-stone-500 mt-1 line-clamp-2">
+                    <p className="hidden sm:line-clamp-2 text-xs text-stone-500 mt-1">
                       {kebaya.description}
                     </p>
                   </div>
 
                   {/* Price & Action */}
-                  <div className="mt-4 pt-3 border-t border-rose-100/60 flex items-center justify-between">
-                    <div>
-                      <p className="font-serif text-base font-bold text-[#7A1C30]">
+                  <div className="mt-2.5 sm:mt-4 pt-2 sm:pt-3 border-t border-rose-100/60 flex items-center justify-between gap-1.5">
+                    <div className="min-w-0">
+                      <p className="font-serif text-sm sm:text-base font-bold text-[#7A1C30] truncate">
                         {kebaya.rentalPrice > 0
                           ? `Rp${kebaya.rentalPrice.toLocaleString('id-ID')}`
                           : 'Tanya Admin'}
                       </p>
-                      <p className="text-[10px] text-stone-400">
-                        {kebaya.rentalPrice > 0 ? '/ 3 hari sewa' : 'Info harga via WA'}
+                      <p className="text-[9.5px] sm:text-[10px] text-stone-400 truncate">
+                        {kebaya.rentalPrice > 0 ? '/ 3 hari sewa' : 'Info via WA'}
                       </p>
                     </div>
 
                     <button
-                      onClick={() => onSelectKebaya(kebaya)}
-                      className="px-4 py-2 rounded-full btn-glass text-[#7A1C30] hover:text-[#7A1C30] text-xs font-semibold transition-all cursor-pointer"
+                      type="button"
+                      onClick={(e) => {
+                        e.stopPropagation();
+                        onSelectKebaya(kebaya);
+                      }}
+                      className="px-2.5 py-1.5 sm:px-4 sm:py-2 rounded-full btn-glass text-[#7A1C30] text-[10.5px] sm:text-xs font-semibold transition-all cursor-pointer whitespace-nowrap flex-shrink-0"
                     >
-                      Lihat Detail
+                      <span className="sm:hidden">Detail</span>
+                      <span className="hidden sm:inline">Lihat Detail</span>
                     </button>
                   </div>
 

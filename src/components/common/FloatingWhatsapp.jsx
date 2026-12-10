@@ -22,7 +22,7 @@ export function FloatingWhatsapp({ studioConfig = STUDIO_CONFIG }) {
     <div className="fixed bottom-4 right-4 sm:bottom-6 sm:right-6 z-40 flex flex-col items-end gap-2.5">
       {/* 2-Admin WhatsApp Popup */}
       {isOpen && (
-        <div className="w-72 bg-white rounded-3xl shadow-2xl border border-emerald-200/80 overflow-hidden animate-fadeIn">
+        <div className="w-72 max-w-[calc(100vw-2rem)] bg-white rounded-3xl shadow-2xl border border-emerald-200/80 overflow-hidden animate-fadeIn">
           <div className="bg-emerald-50 text-emerald-950 border-b border-emerald-200/70 px-4 py-3 flex items-center justify-between">
             <div className="flex items-center gap-2">
               <MessageCircle className="w-4 h-4 text-[#1FA855]" />

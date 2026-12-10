@@ -217,7 +217,7 @@ export function SettingsView({ studioConfig, onSaveConfig, onResetConfig }) {
                     type="text"
                     value={form.name || ''}
                     onChange={(e) => handleField('name', e.target.value)}
-                    placeholder="Contoh: FlashKeyBaya"
+                    placeholder="Contoh: Qatalog Kebaya Padang"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:border-[#7A1C30] outline-hidden"
                   />
                 </div>
@@ -227,7 +227,7 @@ export function SettingsView({ studioConfig, onSaveConfig, onResetConfig }) {
                     type="text"
                     value={form.city || ''}
                     onChange={(e) => handleField('city', e.target.value)}
-                    placeholder="Contoh: Mojokerto, Jawa Timur"
+                    placeholder="Contoh: Padang, Sumatera Barat"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:border-[#7A1C30] outline-hidden"
                   />
                 </div>
@@ -237,7 +237,7 @@ export function SettingsView({ studioConfig, onSaveConfig, onResetConfig }) {
                     type="text"
                     value={form.tagline || ''}
                     onChange={(e) => handleField('tagline', e.target.value)}
-                    placeholder="Contoh: Persewaan Kebaya Modern Mojokerto & Luar Kota"
+                    placeholder="Contoh: Sewa Pengantin, Adat Minang & Jahit Custom Padang"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:border-[#7A1C30] outline-hidden"
                   />
                 </div>

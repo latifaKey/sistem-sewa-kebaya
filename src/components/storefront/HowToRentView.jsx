@@ -96,28 +96,28 @@ export function HowToRentView({ studioConfig = STUDIO_CONFIG }) {
             </h3>
           </div>
 
-          <div className="grid grid-cols-3 gap-2.5 text-center">
-            <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
+          <div className="grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
+            <div className="p-2.5 sm:p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
+              <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
                 Paket Dasar
               </span>
-              <strong className="font-serif text-lg font-bold text-stone-900 block mt-0.5">
+              <strong className="font-sans text-sm sm:text-base font-bold text-stone-900 block mt-0.5 tabular-nums">
                 {standardDays} Hari
               </strong>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
+            <div className="p-2.5 sm:p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
+              <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
                 Tambah Hari
               </span>
-              <strong className="font-serif text-base sm:text-lg font-bold text-[#7A1C30] block mt-0.5 tabular-nums">
+              <strong className="font-sans text-sm sm:text-base font-bold text-[#7A1C30] block mt-0.5 tabular-nums">
                 Rp{extraDayRate.toLocaleString('id-ID')}
               </strong>
             </div>
-            <div className="p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
+            <div className="p-2.5 sm:p-3 rounded-2xl bg-stone-50 border border-stone-200/70">
+              <span className="text-[9.5px] sm:text-[10px] font-bold uppercase tracking-wider text-stone-400 block">
                 Denda Telat
               </span>
-              <strong className="font-serif text-base sm:text-lg font-bold text-red-700 block mt-0.5 tabular-nums">
+              <strong className="font-sans text-xs sm:text-base font-bold text-red-700 block mt-0.5 tabular-nums">
                 Rp{lateFeeRate.toLocaleString('id-ID')}/hr
               </strong>
             </div>

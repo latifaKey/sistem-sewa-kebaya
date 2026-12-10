@@ -67,7 +67,7 @@ export function Navbar({
             }}
             className="cursor-pointer group flex items-center gap-2.5 sm:gap-3.5 select-none min-w-0"
           >
-            <div className="relative flex-shrink-0 w-10 h-10 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-1 ring-[#E5C3CE]/80 shadow-xs bg-white">
+            <div className="relative flex-shrink-0 w-9 h-9 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-1 ring-[#E5C3CE]/80 shadow-xs bg-white">
               <img
                 src={studioConfig.logoUrl || '/images/qatalog/logo_qkp_icon.jpg'}
                 alt={studioConfig.name}
@@ -75,7 +75,7 @@ export function Navbar({
               />
             </div>
             <div className="flex flex-col min-w-0">
-              <span className="font-serif text-xl sm:text-[26px] font-semibold tracking-wider text-stone-900 group-hover:text-[#7A1C30] transition-colors leading-none truncate">
+              <span className="font-serif text-[15px] sm:text-xl lg:text-[24px] font-semibold tracking-normal sm:tracking-wider text-stone-900 group-hover:text-[#7A1C30] transition-colors leading-tight truncate">
                 {studioConfig.name}
               </span>
               <span className="hidden sm:block text-[9px] tracking-[0.22em] uppercase text-stone-400 font-sans font-medium mt-1 truncate">
@@ -123,11 +123,11 @@ export function Navbar({
           )}
 
           {/* Right Area - Studio Admin Switch */}
-          <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0">
+          <div className="flex items-center gap-1 sm:gap-3 flex-shrink-0">
             <button
               type="button"
               onClick={() => setCurrentMode('admin')}
-              className="btn-glass px-3 sm:px-4 py-1.5 sm:py-2 rounded-full text-xs font-semibold text-stone-700 hover:text-[#7A1C30] flex items-center gap-1.5 border border-stone-200/90 shadow-2xs hover:shadow-xs transition-all cursor-pointer group whitespace-nowrap"
+              className="btn-glass px-2.5 sm:px-4 py-1.5 sm:py-2 rounded-full text-[11px] sm:text-xs font-semibold text-stone-700 hover:text-[#7A1C30] flex items-center gap-1.5 border border-stone-200/90 shadow-2xs hover:shadow-xs transition-all cursor-pointer group whitespace-nowrap"
               title="Beralih ke Dashboard Web Admin Studio"
             >
               <ShieldCheck className="w-4 h-4 text-[#7A1C30] group-hover:scale-110 transition-transform flex-shrink-0" />

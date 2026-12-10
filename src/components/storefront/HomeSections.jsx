@@ -398,13 +398,13 @@ export function FeaturedCatalogSection({
         </div>
 
         {/* Quick Category Filter Pills */}
-        <div className="flex items-center flex-wrap gap-2 mb-6">
+        <div className="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap mb-5 sm:mb-6">
           {categories.map((cat) => (
             <button
               key={cat}
               type="button"
               onClick={() => handleSelectCat(cat)}
-              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border whitespace-nowrap flex-shrink-0 transition-colors cursor-pointer ${
                 quickCat === cat
                   ? 'bg-[#FAF0F3] text-[#7A1C30] border-[#E5C3CE]'
                   : 'bg-white text-stone-600 border-stone-200 hover:border-[#7A1C30]/40 hover:text-[#7A1C30]'
@@ -588,7 +588,7 @@ export function TestimonialsSection({ studioConfig = STUDIO_CONFIG }) {
             CERITA PELANGGAN {studioConfig.name.toUpperCase()}
           </h2>
           <p className="text-xs sm:text-sm text-stone-500 mt-2">
-            Dipercaya ratusan penyewa wisuda, lamaran, dan acara formal di Mojokerto hingga luar kota.
+            Dipercaya pengantin &amp; penyewa busana adat Minang, kebaya akad, hingga wisuda di Padang dan luar kota.
           </p>
         </div>
 

@@ -15,7 +15,7 @@ export function HeroBanner({
       ? `Mulai / Paket ${studioConfig.rentalDurationDays || 3} Hari`
       : 'Pengikut @jahitbaju_qatalog';
   return (
-    <section className="relative overflow-hidden bg-gradient-to-b from-[#FDF9F8] via-[#FAF3F2] to-[#FAF7F5] pt-12 pb-20 border-b border-[#F0E2E5]">
+    <section className="relative overflow-hidden bg-gradient-to-b from-[#FDF9F8] via-[#FAF3F2] to-[#FAF7F5] pt-8 pb-14 sm:pt-12 sm:pb-20 border-b border-[#F0E2E5]">
       {/* Subtle Background Glows */}
       <div className="absolute top-0 right-1/4 w-96 h-96 bg-rose-200/30 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-amber-100/40 rounded-full blur-3xl pointer-events-none" />
@@ -24,8 +24,8 @@ export function HeroBanner({
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
           {/* Left Text Column */}
-          <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full btn-glass text-[#7A1C30] text-[11px] font-semibold tracking-widest uppercase">
+          <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full btn-glass text-[#7A1C30] text-[10px] sm:text-[11px] font-semibold tracking-wider sm:tracking-widest uppercase">
               <span className="w-1.5 h-1.5 rounded-full bg-[#7A1C30]" />
               <span>by @eragumala &bull; Padang, Sumatera Barat</span>
             </div>
@@ -59,18 +59,18 @@ export function HeroBanner({
             </div>
 
             {/* Informative Trust Strip */}
-            <div className="pt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-rose-200/60 max-w-lg mx-auto lg:mx-0 text-left">
+            <div className="pt-5 sm:pt-6 grid grid-cols-3 gap-2 sm:gap-4 border-t border-rose-200/60 max-w-lg mx-auto lg:mx-0 text-center lg:text-left">
               <div>
-                <p className="font-serif text-xl sm:text-2xl font-bold text-[#7A1C30]">{kebayasCount}+</p>
-                <p className="text-[10px] sm:text-xs text-stone-500 font-medium">Koleksi Katalog IG</p>
+                <p className="font-sans text-lg sm:text-2xl font-bold text-[#7A1C30] tabular-nums">{kebayasCount}+</p>
+                <p className="text-[10px] sm:text-xs text-stone-500 font-medium mt-0.5">Koleksi Katalog IG</p>
               </div>
               <div>
-                <p className="font-serif text-xl sm:text-2xl font-bold text-[#7A1C30]">{startLabel}</p>
-                <p className="text-[10px] sm:text-xs text-stone-500 font-medium">{startSubLabel}</p>
+                <p className="font-sans text-lg sm:text-2xl font-bold text-[#7A1C30] tabular-nums">{startLabel}</p>
+                <p className="text-[10px] sm:text-xs text-stone-500 font-medium mt-0.5">{startSubLabel}</p>
               </div>
               <div>
-                <p className="font-serif text-xl sm:text-2xl font-bold text-[#7A1C30]">Custom</p>
-                <p className="text-[10px] sm:text-xs text-stone-500 font-medium">Sewa &amp; Jahit Kebaya</p>
+                <p className="font-sans text-lg sm:text-2xl font-bold text-[#7A1C30]">Custom</p>
+                <p className="text-[10px] sm:text-xs text-stone-500 font-medium mt-0.5">Sewa &amp; Jahit Kebaya</p>
               </div>
             </div>
 

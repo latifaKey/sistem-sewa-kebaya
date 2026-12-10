@@ -151,7 +151,7 @@ export function KebayaCatalogAdmin({
         id: editingKebayaId,
         code: form.code.trim().toUpperCase(),
         name: form.name.trim(),
-        brand: 'FlashKeyBaya',
+        brand: 'Qatalog Kebaya Padang',
         category: form.category,
         color: form.color.trim() || 'Custom',
         rentalPrice: parseInt(form.price, 10) || 350000,
@@ -165,7 +165,7 @@ export function KebayaCatalogAdmin({
         images: cleanImages,
         description:
           form.description.trim() ||
-          `Koleksi kebaya ${form.name.trim()} warna ${form.color.trim() || 'eksklusif'} dari FlashKeyBaya.`,
+          `Koleksi kebaya ${form.name.trim()} warna ${form.color.trim() || 'eksklusif'} dari Qatalog Kebaya Padang.`,
         includedItems:
           parsedIncludes.length > 0
             ? parsedIncludes
@@ -178,7 +178,7 @@ export function KebayaCatalogAdmin({
         id: newCode,
         code: newCode,
         name: form.name.trim(),
-        brand: 'FlashKeyBaya',
+        brand: 'Qatalog Kebaya Padang',
         category: form.category,
         color: form.color.trim() || 'Custom',
         rentalPrice: parseInt(form.price, 10) || 350000,
@@ -198,7 +198,7 @@ export function KebayaCatalogAdmin({
         images: cleanImages,
         description:
           form.description.trim() ||
-          `Koleksi kebaya ${form.name.trim()} warna ${form.color.trim() || 'eksklusif'} dari FlashKeyBaya.`,
+          `Koleksi kebaya ${form.name.trim()} warna ${form.color.trim() || 'eksklusif'} dari Qatalog Kebaya Padang.`,
         includedItems:
           parsedIncludes.length > 0
             ? parsedIncludes
