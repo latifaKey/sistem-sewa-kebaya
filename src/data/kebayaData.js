@@ -1,5 +1,5 @@
 // Real Catalog Showcase scraped from @jahitbaju_qatalog by @eragumala (Padang, Sumatera Barat)
-// Prices default to 0 ("Tanya Admin via WA") because IG feed posts do not list public prices — editable anytime in Admin -> Katalog Kebaya.
+// Sample rental prices are pre-filled for pure catalog-driven financial reporting — editable anytime in Admin -> Katalog Kebaya.
 
 export const INITIAL_KEBAYA_LIST = [
   {
@@ -19,7 +19,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 750000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -58,7 +58,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 850000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -96,7 +96,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 550000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -134,7 +134,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 450000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -172,7 +172,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 43,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 480000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -210,7 +210,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 520000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -248,7 +248,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 550000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -286,7 +286,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 580000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -324,7 +324,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 520000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -362,7 +362,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 800000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",
@@ -400,7 +400,7 @@ export const INITIAL_KEBAYA_LIST = [
       armpit: 44,
       wrist: 18
     },
-    rentalPrice: 0,
+    rentalPrice: 580000,
     additionalDayPrice: 50000,
     deposit: 200000,
     status: "Available",

@@ -31,8 +31,8 @@ import { INITIAL_FINANCE_ENTRIES, STUDIO_CONFIG } from './data/studioData';
 
 const STORAGE_KEYS = {
   config: 'jahitbaju_qatalog_config_v9',
-  kebayas: 'jahitbaju_qatalog_kebayas_v6',
-  finance: 'qatalog_kebaya_padang_finance_v1',
+  kebayas: 'jahitbaju_qatalog_kebayas_v7',
+  finance: 'jahitbaju_qatalog_finance_v2',
   auth: 'qatalog_kebaya_padang_admin_auth_v2'
 };
 
@@ -323,18 +323,30 @@ export default function App() {
     showToast('Koleksi kebaya dihapus dari katalog.');
   };
 
-  // Standalone Financial Report Handlers (decoupled from storefront)
+  // Pure Catalog-Driven Financial Report Handlers
+  const [quickRecordKebayaId, setQuickRecordKebayaId] = useState(null);
+
+  const handleQuickRecordRental = (kebaya) => {
+    setQuickRecordKebayaId(kebaya.id);
+    setActiveAdminPage('finance');
+  };
+
   const handleAddFinanceEntry = (entry) => {
     setFinanceEntries((prev) => {
       const updated = [entry, ...prev];
       writeJsonStorage(STORAGE_KEYS.finance, updated);
       return updated;
     });
-    showToast(
-      entry.kind === 'income'
-        ? `Pemasukan Rp${entry.amount.toLocaleString('id-ID')} berhasil dicatat!`
-        : `Pengeluaran Rp${entry.amount.toLocaleString('id-ID')} berhasil dicatat!`
-    );
+    if (entry.kebayaId) {
+      setKebayas((prev) => {
+        const updated = prev.map((k) =>
+          k.id === entry.kebayaId ? { ...k, timesRented: (k.timesRented || 0) + 1 } : k
+        );
+        writeJsonStorage(STORAGE_KEYS.kebayas, updated);
+        return updated;
+      });
+    }
+    showToast(`Sewa ${entry.itemCode} (Rp${entry.amount.toLocaleString('id-ID')}) tercatat di laporan!`);
   };
 
   const handleDeleteFinanceEntry = (entryId) => {
@@ -573,16 +585,21 @@ export default function App() {
               onAddKebaya={handleAddKebaya}
               onUpdateKebaya={handleUpdateKebaya}
               onDeleteKebaya={handleDeleteKebaya}
+              onQuickRecordRental={handleQuickRecordRental}
             />
           )}
 
           {activeAdminPage === 'finance' && (
             <FinancialReportView
+              key={quickRecordKebayaId || 'finance-view'}
               entries={financeEntries}
               kebayas={kebayas}
               studioConfig={studioConfig}
+              initialKebayaId={quickRecordKebayaId}
+              onClearInitialKebaya={() => setQuickRecordKebayaId(null)}
               onAddEntry={handleAddFinanceEntry}
               onDeleteEntry={handleDeleteFinanceEntry}
+              onNavigateCatalog={() => setActiveAdminPage('catalog-admin')}
             />
           )}
 

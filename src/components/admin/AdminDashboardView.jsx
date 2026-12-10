@@ -10,7 +10,6 @@ import {
   Sparkles,
   ArrowRight,
   ArrowDownLeft,
-  ArrowUpRight,
   MapPin
 } from 'lucide-react';
 import { STUDIO_CONFIG } from '../../data/studioData';
@@ -27,13 +26,20 @@ export function AdminDashboardView({
   const maintCount = kebayas.filter((k) => k.status !== 'Available').length;
   const activeFacilities = (cfg.facilities || []).filter((f) => f.enabled);
 
-  const totalIncome = financeEntries
-    .filter((e) => e.kind === 'income')
-    .reduce((sum, e) => sum + (e.amount || 0), 0);
-  const totalExpense = financeEntries
-    .filter((e) => e.kind === 'expense')
-    .reduce((sum, e) => sum + (e.amount || 0), 0);
-  const netProfit = totalIncome - totalExpense;
+  const totalRevenue = financeEntries.reduce((sum, e) => sum + (e.amount || 0), 0);
+  const totalRentals = financeEntries.length;
+  const topKebaya = (() => {
+    const counts = new Map();
+    financeEntries.forEach((e) => {
+      const label = e.itemCode || e.itemName;
+      counts.set(label, (counts.get(label) || 0) + 1);
+    });
+    let best = null;
+    counts.forEach((c, label) => {
+      if (!best || c > best.count) best = { label, count: c };
+    });
+    return best;
+  })();
 
   const recentKebayas = kebayas.slice(0, 4);
   const recentFinance = financeEntries.slice(0, 4);
@@ -115,35 +121,31 @@ export function AdminDashboardView({
         >
           <div className="flex items-center justify-between gap-1 mb-1.5">
             <span className="text-[10.5px] font-bold uppercase tracking-wider text-stone-500 truncate">
-              Laba Bersih
+              Omzet Sewa
             </span>
-            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-rose-50 text-[#7A1C30] flex items-center justify-center flex-shrink-0">
+            <span className="w-7 h-7 sm:w-8 sm:h-8 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center flex-shrink-0">
               <Wallet className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
             </span>
           </div>
-          <p
-            className={`font-sans text-xl sm:text-2xl font-bold tabular-nums leading-none truncate ${
-              netProfit >= 0 ? 'text-[#7A1C30]' : 'text-red-700'
-            }`}
-          >
-            {netProfit < 0 ? '-' : ''}Rp{Math.abs(netProfit).toLocaleString('id-ID')}
+          <p className="font-sans text-xl sm:text-2xl font-bold text-emerald-700 tabular-nums leading-none truncate">
+            Rp{totalRevenue.toLocaleString('id-ID')}
           </p>
           <p className="text-[10.5px] text-stone-500 mt-1.5">
-            {financeEntries.length} catatan &bull; Lihat &rarr;
+            {totalRentals} kebaya disewa &bull; Lihat &rarr;
           </p>
         </button>
       </div>
 
-      {/* Dedicated Full-Width Large Card: Laporan Keuangan Internal */}
+      {/* Dedicated Full-Width Large Card: Laporan Keuangan Bulanan (Pure Harga Katalog) */}
       <div className="bg-white rounded-3xl border border-stone-200/80 shadow-xs p-5 sm:p-6 space-y-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
             <h3 className="font-serif text-xl font-bold text-stone-900 flex items-center gap-2">
               <Wallet className="w-5 h-5 text-[#7A1C30]" />
-              <span>Laporan Keuangan Studio (Internal)</span>
+              <span>Laporan Keuangan Bulanan (Pure Katalog)</span>
             </h3>
             <p className="text-[11px] text-stone-500 mt-0.5">
-              Rekap pemasukan sewa/jahit &amp; pengeluaran operasional admin (tidak terhubung langsung ke web luar)
+              Rekap sewa bulanan yang nominalnya otomatis ditarik dari harga Katalog Kebaya setelah deal di WA
             </p>
           </div>
           <button
@@ -151,7 +153,7 @@ export function AdminDashboardView({
             onClick={() => onNavigate('finance')}
             className="px-4 py-2 rounded-full bg-[#FAF0F3] hover:bg-[#F3DCE3] text-[#7A1C30] border border-[#E5C3CE] text-xs font-semibold inline-flex items-center justify-center gap-1.5 transition-colors cursor-pointer self-start sm:self-auto whitespace-nowrap"
           >
-            <span>Buka Laporan Lengkap</span>
+            <span>Buka Laporan &amp; Catat Sewa</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -160,85 +162,69 @@ export function AdminDashboardView({
         <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
           <div className="p-4 rounded-2xl bg-emerald-50/60 border border-emerald-200/80">
             <span className="text-[10.5px] font-bold uppercase tracking-wider text-emerald-800/80 block">
-              Total Pemasukan
+              Total Omzet Sewa
             </span>
             <p className="font-sans text-xl sm:text-2xl font-bold text-emerald-700 tabular-nums mt-1">
-              +Rp{totalIncome.toLocaleString('id-ID')}
+              Rp{totalRevenue.toLocaleString('id-ID')}
             </p>
             <span className="text-[10.5px] text-emerald-800/75">
-              {financeEntries.filter((e) => e.kind === 'income').length} transaksi sewa &amp; jahit
-            </span>
-          </div>
-
-          <div className="p-4 rounded-2xl bg-amber-50/60 border border-amber-200/80">
-            <span className="text-[10.5px] font-bold uppercase tracking-wider text-amber-800/80 block">
-              Total Pengeluaran
-            </span>
-            <p className="font-sans text-xl sm:text-2xl font-bold text-amber-800 tabular-nums mt-1">
-              -Rp{totalExpense.toLocaleString('id-ID')}
-            </p>
-            <span className="text-[10.5px] text-amber-800/75">
-              {financeEntries.filter((e) => e.kind === 'expense').length} beban operasional
+              Pure dari harga katalog kebaya
             </span>
           </div>
 
           <div className="p-4 rounded-2xl bg-[#FAF6F7] border border-rose-200/70">
             <span className="text-[10.5px] font-bold uppercase tracking-wider text-[#7A1C30]/80 block">
-              Saldo / Laba Bersih
+              Total Kebaya Disewa
             </span>
-            <p
-              className={`font-sans text-xl sm:text-2xl font-bold tabular-nums mt-1 ${
-                netProfit >= 0 ? 'text-stone-900' : 'text-red-700'
-              }`}
-            >
-              {netProfit < 0 ? '-' : ''}Rp{Math.abs(netProfit).toLocaleString('id-ID')}
+            <p className="font-sans text-xl sm:text-2xl font-bold text-stone-900 tabular-nums mt-1">
+              {totalRentals} <span className="text-xs font-medium text-stone-500">transaksi</span>
             </p>
             <span className="text-[10.5px] text-stone-500">
-              Akumulasi bersih tercatat
+              Tercatat setelah deal via WA
+            </span>
+          </div>
+
+          <div className="p-4 rounded-2xl bg-stone-50 border border-stone-200/80">
+            <span className="text-[10.5px] font-bold uppercase tracking-wider text-stone-500 block">
+              Paling Sering Disewa
+            </span>
+            <p className="font-sans text-xl sm:text-2xl font-bold text-[#7A1C30] tabular-nums mt-1 truncate">
+              {topKebaya ? topKebaya.label : '—'}
+            </p>
+            <span className="text-[10.5px] text-stone-500">
+              {topKebaya ? `${topKebaya.count}x tercatat di laporan` : 'Belum ada transaksi'}
             </span>
           </div>
         </div>
 
-        {/* Recent Financial Transactions Preview */}
+        {/* Recent Catalog Rental Records Preview */}
         {recentFinance.length > 0 && (
           <div className="divide-y divide-stone-100 text-xs border-t border-stone-100 pt-1">
-            {recentFinance.map((item) => {
-              const isIncome = item.kind === 'income';
-              return (
-                <div
-                  key={item.id}
-                  className="py-2.5 flex items-center justify-between gap-3"
-                >
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <span
-                      className={`w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 border ${
-                        isIncome
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                          : 'bg-amber-50 text-amber-700 border-amber-200'
-                      }`}
-                    >
-                      {isIncome ? <ArrowDownLeft className="w-3.5 h-3.5" /> : <ArrowUpRight className="w-3.5 h-3.5" />}
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-bold text-stone-900 truncate">
-                        {item.itemCode && item.itemCode !== '-' ? `${item.itemCode} • ` : ''}
-                        {item.itemName}
-                      </p>
-                      <p className="text-[10.5px] text-stone-500 truncate">
-                        {item.category} &bull; {item.partyName} &bull; {item.date}
-                      </p>
-                    </div>
-                  </div>
-                  <span
-                    className={`font-sans font-bold text-xs sm:text-sm tabular-nums whitespace-nowrap flex-shrink-0 ${
-                      isIncome ? 'text-emerald-700' : 'text-amber-800'
-                    }`}
-                  >
-                    {isIncome ? '+' : '-'}Rp{(item.amount || 0).toLocaleString('id-ID')}
+            {recentFinance.map((item) => (
+              <div
+                key={item.id}
+                className="py-2.5 flex items-center justify-between gap-3"
+              >
+                <div className="flex items-center gap-2.5 min-w-0">
+                  <span className="w-7 h-7 rounded-xl flex items-center justify-center flex-shrink-0 border bg-emerald-50 text-emerald-700 border-emerald-200">
+                    <ArrowDownLeft className="w-3.5 h-3.5" />
                   </span>
+                  <div className="min-w-0">
+                    <p className="font-bold text-stone-900 truncate">
+                      {item.itemCode ? `${item.itemCode} • ` : ''}
+                      {item.itemName}
+                    </p>
+                    <p className="text-[10.5px] text-stone-500 truncate">
+                      {item.renterName || item.partyName} &bull; {item.date}
+                      {item.extraDays > 0 ? ` • +${item.extraDays} hr` : ''}
+                    </p>
+                  </div>
                 </div>
-              );
-            })}
+                <span className="font-sans font-bold text-xs sm:text-sm tabular-nums whitespace-nowrap flex-shrink-0 text-emerald-700">
+                  Rp{(item.amount || 0).toLocaleString('id-ID')}
+                </span>
+              </div>
+            ))}
           </div>
         )}
       </div>

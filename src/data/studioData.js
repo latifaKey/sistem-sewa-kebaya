@@ -135,61 +135,62 @@ export const INITIAL_FAQS = [
   }
 ];
 
-// Standalone internal financial ledger for Admin (not tied to public storefront checkout)
+// Pure Catalog-Driven Monthly Rental Financial Entries (prices pulled directly from Katalog Kebaya)
 export const INITIAL_FINANCE_ENTRIES = [
   {
-    id: "FIN-101",
+    id: "SEWA-104",
     date: "2026-12-09",
-    kind: "income",
-    category: "Sewa Busana",
+    kebayaId: "JBQ-02",
     itemCode: "JBQ-02",
     itemName: "Couple Adat Minang Maroon Gold Suntiang",
-    partyName: "Riska Anjelina",
+    category: "Adat Minang",
+    renterName: "Riska Anjelina",
+    basePrice: 850000,
+    extraDays: 0,
+    extraFee: 0,
     amount: 850000,
-    note: "Deal via Admin Fast 1 — Lunas"
+    note: "Deal via Admin Fast 1 — Paket 3 hari"
   },
   {
-    id: "FIN-102",
+    id: "SEWA-103",
     date: "2026-12-08",
-    kind: "income",
-    category: "Sewa Busana",
+    kebayaId: "JBQ-01",
     itemCode: "JBQ-01",
     itemName: "Couple Akad Blush Pink & Beskap Ivory",
-    partyName: "Aulia Rahmawati",
+    category: "Kebaya Akad",
+    renterName: "Aulia Rahmawati",
+    basePrice: 750000,
+    extraDays: 0,
+    extraFee: 0,
     amount: 750000,
     note: "Paket akad 3 hari — Lunas"
   },
   {
-    id: "FIN-103",
-    date: "2026-12-07",
-    kind: "income",
-    category: "Jahit Custom",
-    itemCode: "-",
-    itemName: "Jahit Kebaya Wisuda & Rok Songket",
-    partyName: "Nadia Putri",
-    amount: 450000,
-    note: "Custom ukuran via Admin Fast 2"
-  },
-  {
-    id: "FIN-104",
+    id: "SEWA-102",
     date: "2026-12-06",
-    kind: "expense",
-    category: "Laundry & Dry Clean",
-    itemCode: "-",
-    itemName: "Dry Clean 4 Set Busana Adat & Beludru",
-    partyName: "Laundry Mitra Padang",
-    amount: 180000,
-    note: "Perawatan pasca sewa prewedding"
+    kebayaId: "JBQ-10",
+    itemCode: "JBQ-10",
+    itemName: "Couple Prewedding Minang Merah Gold",
+    category: "Couple Set",
+    renterName: "Nadia & Farhan",
+    basePrice: 800000,
+    extraDays: 1,
+    extraFee: 50000,
+    amount: 850000,
+    note: "Sewa 3 hari + 1 hari tambahan sesi foto"
   },
   {
-    id: "FIN-105",
-    date: "2026-12-05",
-    kind: "expense",
-    category: "Bahan & Payet",
-    itemCode: "-",
-    itemName: "Restock Payet Kristal Emas & Benang Jahit",
-    partyName: "Toko Bahan Pasar Raya",
-    amount: 220000,
-    note: "Untuk perbaikan payet & pesanan jahit"
+    id: "SEWA-101",
+    date: "2026-12-03",
+    kebayaId: "JBQ-04",
+    itemCode: "JBQ-04",
+    itemName: "Baju Kurung Basiba Burgundy Tikuluak",
+    category: "Adat Minang",
+    renterName: "Siti Rahma",
+    basePrice: 450000,
+    extraDays: 0,
+    extraFee: 0,
+    amount: 450000,
+    note: "Deal via Admin Fast 2 — Lunas"
   }
 ];
