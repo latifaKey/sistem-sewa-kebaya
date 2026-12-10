@@ -12,9 +12,9 @@ export function Footer({ studioConfig = STUDIO_CONFIG }) {
           <div className="space-y-4 md:col-span-1">
             <div className="flex items-center gap-3">
               <img
-                src={studioConfig.logoUrl || '/images/qatalog/logo_qkp_icon.jpg'}
+                src={studioConfig.logoUrl || '/images/qatalog/logo_qkp.jpg'}
                 alt={`Logo ${studioConfig.name}`}
-                className="w-10 h-10 object-contain rounded-full bg-white ring-1 ring-white/25"
+                className="w-14 h-14 object-contain rounded-xl bg-white p-1 ring-1 ring-white/25 flex-shrink-0"
               />
               <div className="min-w-0">
                 <h3 className="font-serif text-2xl font-bold tracking-wider text-white leading-tight">

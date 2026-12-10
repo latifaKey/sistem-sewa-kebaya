@@ -3,7 +3,7 @@
 export const STUDIO_CONFIG = {
   name: "Jahitbaju Qatalog",
   tagline: "@jahitbaju_qatalog × @sewa_kebayapadang",
-  logoUrl: "/images/qatalog/logo_qkp_icon.jpg",
+  logoUrl: "/images/qatalog/logo_qkp.jpg",
   logoFullUrl: "/images/qatalog/logo_qkp.jpg",
   heroTitle: "Sewa Baju Pengantin &",
   heroHighlight: "Adat Minang",

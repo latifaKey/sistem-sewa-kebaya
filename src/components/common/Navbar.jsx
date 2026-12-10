@@ -67,9 +67,9 @@ export function Navbar({
             }}
             className="cursor-pointer group flex items-center gap-2.5 sm:gap-3.5 select-none min-w-0"
           >
-            <div className="relative flex-shrink-0 w-9 h-9 sm:w-12 sm:h-12 rounded-full overflow-hidden ring-1 ring-[#E5C3CE]/80 shadow-xs bg-white">
+            <div className="relative flex-shrink-0 w-11 h-11 sm:w-14 sm:h-14 rounded-xl overflow-hidden ring-1 ring-[#E5C3CE]/80 shadow-xs bg-white p-0.5">
               <img
-                src={studioConfig.logoUrl || '/images/qatalog/logo_qkp_icon.jpg'}
+                src={studioConfig.logoUrl || '/images/qatalog/logo_qkp.jpg'}
                 alt={studioConfig.name}
                 className="w-full h-full object-contain group-hover:scale-105 transition-transform duration-300"
               />

@@ -179,9 +179,9 @@ export function AdminLayout({
             <div className="flex items-center justify-between gap-2 px-0.5">
               <div className="flex items-center gap-2.5 min-w-0">
                 <img
-                  src={studioConfig.logoUrl || '/images/qatalog/logo_qkp_icon.jpg'}
+                  src={studioConfig.logoUrl || '/images/qatalog/logo_qkp.jpg'}
                   alt={`Logo ${studioConfig.name}`}
-                  className="w-9 h-9 rounded-full object-contain ring-1 ring-[#E5C3CE]/80 shadow-2xs flex-shrink-0 bg-white"
+                  className="w-10 h-10 rounded-xl object-contain ring-1 ring-[#E5C3CE]/80 shadow-2xs flex-shrink-0 bg-white p-0.5"
                 />
                 <div className="min-w-0 leading-tight">
                   <span className={`font-serif text-[18px] font-bold tracking-wide block truncate ${currentTheme.textColor}`}>
@@ -232,9 +232,9 @@ export function AdminLayout({
         ) : (
           <div className="flex flex-col items-center gap-2.5">
             <img
-              src={studioConfig.logoUrl || '/images/qatalog/logo_qkp_icon.jpg'}
+              src={studioConfig.logoUrl || '/images/qatalog/logo_qkp.jpg'}
               alt={`Logo ${studioConfig.name}`}
-              className="w-9 h-9 rounded-full object-contain ring-1 ring-[#E5C3CE]/80 shadow-2xs bg-white"
+              className="w-10 h-10 rounded-xl object-contain ring-1 ring-[#E5C3CE]/80 shadow-2xs bg-white p-0.5"
             />
             <button
               type="button"
