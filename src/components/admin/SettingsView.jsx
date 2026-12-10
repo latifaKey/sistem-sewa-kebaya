@@ -217,7 +217,7 @@ export function SettingsView({ studioConfig, onSaveConfig, onResetConfig }) {
                     type="text"
                     value={form.name || ''}
                     onChange={(e) => handleField('name', e.target.value)}
-                    placeholder="Contoh: Qatalog Kebaya Padang"
+                    placeholder="Contoh: Jahitbaju Qatalog"
                     className="w-full px-3.5 py-2.5 rounded-xl border border-stone-200 focus:border-[#7A1C30] outline-hidden"
                   />
                 </div>

@@ -78,7 +78,7 @@ export function Navbar({
               <span className="font-serif text-[15px] sm:text-xl lg:text-[24px] font-semibold tracking-normal sm:tracking-wider text-stone-900 group-hover:text-[#7A1C30] transition-colors leading-tight truncate">
                 {studioConfig.name}
               </span>
-              <span className="hidden sm:block text-[9px] tracking-[0.22em] uppercase text-stone-400 font-sans font-medium mt-1 truncate">
+              <span className="text-[8.5px] sm:text-[10px] tracking-normal sm:tracking-[0.12em] text-[#7A1C30]/80 sm:text-stone-400 font-sans font-medium mt-0.5 truncate">
                 {studioConfig.tagline}
               </span>
             </div>

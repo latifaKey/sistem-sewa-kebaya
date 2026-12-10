@@ -16,9 +16,14 @@ export function Footer({ studioConfig = STUDIO_CONFIG }) {
                 alt={`Logo ${studioConfig.name}`}
                 className="w-10 h-10 object-contain rounded-full bg-white ring-1 ring-white/25"
               />
-              <h3 className="font-serif text-2xl font-bold tracking-wider text-white">
-                {studioConfig.name}
-              </h3>
+              <div className="min-w-0">
+                <h3 className="font-serif text-2xl font-bold tracking-wider text-white leading-tight">
+                  {studioConfig.name}
+                </h3>
+                <p className="text-[11px] text-rose-200/85 font-medium truncate">
+                  {studioConfig.tagline}
+                </p>
+              </div>
             </div>
             <p className="text-xs text-stone-400 leading-relaxed font-light">
               {studioConfig.heroDesc}

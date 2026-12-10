@@ -25,9 +25,9 @@ export function HeroBanner({
 
           {/* Left Text Column */}
           <div className="lg:col-span-7 space-y-5 sm:space-y-6 text-center lg:text-left">
-            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full btn-glass text-[#7A1C30] text-[10px] sm:text-[11px] font-semibold tracking-wider sm:tracking-widest uppercase">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#7A1C30]" />
-              <span>by @eragumala &bull; Padang, Sumatera Barat</span>
+            <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full btn-glass text-[#7A1C30] text-[10px] sm:text-[11px] font-semibold tracking-normal sm:tracking-wide">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#7A1C30] flex-shrink-0" />
+              <span>@jahitbaju_qatalog &times; @sewa_kebayapadang &bull; Padang</span>
             </div>
 
             <h1 className="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-stone-900 leading-[1.15]">
@@ -85,14 +85,14 @@ export function HeroBanner({
                 <div className="relative aspect-4/5 overflow-hidden">
                   <img
                     src="/images/qatalog/jbq_02_minang_maroon_couple_studio.jpg"
-                    alt="Koleksi Adat Minang Qatalog Kebaya Padang by @eragumala"
+                    alt="Koleksi Adat Minang Jahitbaju Qatalog × Sewa Kebaya Padang by @eragumala"
                     className="w-full h-full object-cover object-top group-hover:scale-105 transition-transform duration-700"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-stone-900/65 via-transparent to-transparent" />
 
                   {/* Floating Tags - Glass style */}
-                  <div className="absolute top-4 left-4 btn-glass px-3 py-1 rounded-full text-[11px] font-semibold text-[#7A1C30] tracking-wide uppercase">
-                    @jahitbaju_qatalog • Padang
+                  <div className="absolute top-4 left-4 btn-glass px-3 py-1 rounded-full text-[10.5px] font-semibold text-[#7A1C30] tracking-wide">
+                    @jahitbaju_qatalog &times; @sewa_kebayapadang
                   </div>
 
                   <div className="absolute bottom-4 left-4 right-4 text-white">

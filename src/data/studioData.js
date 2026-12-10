@@ -1,8 +1,8 @@
-// Official Studio Configuration for Qatalog Kebaya Padang by @eragumala (IG @jahitbaju_qatalog • TikTok @sewa_kebayapadang)
+// Official Studio Configuration for Jahitbaju Qatalog × Sewa Kebaya Padang (by @eragumala)
 
 export const STUDIO_CONFIG = {
-  name: "Qatalog Kebaya Padang",
-  tagline: "by @eragumala • Sewa Pengantin, Adat Minang & Jahit Custom",
+  name: "Jahitbaju Qatalog",
+  tagline: "@jahitbaju_qatalog × @sewa_kebayapadang",
   logoUrl: "/images/qatalog/logo_qkp_icon.jpg",
   logoFullUrl: "/images/qatalog/logo_qkp.jpg",
   heroTitle: "Sewa Baju Pengantin &",
@@ -93,7 +93,7 @@ export const INITIAL_TESTIMONIALS = [
     event: "Prewedding Studio • Padang",
     kebaya: "Baju Adat Minang Burgundy Gold (JBQ-09)",
     quote:
-      "Baju beludrunya bersih, wangi, dan jatuhnya pas banget di badan. Pilihan warna adat Minang dan akad di Qatalog Kebaya Padang lengkap sekali."
+      "Baju beludrunya bersih, wangi, dan jatuhnya pas banget di badan. Pilihan warna adat Minang dan akad di Jahitbaju Qatalog × Sewa Kebaya Padang lengkap sekali."
   },
   {
     id: "testi-3",
@@ -108,7 +108,7 @@ export const INITIAL_TESTIMONIALS = [
 export const INITIAL_FAQS = [
   {
     id: "faq-1",
-    q: "Bagaimana cara cek harga & memesan busana di Qatalog Kebaya Padang?",
+    q: "Bagaimana cara cek harga & memesan busana di Jahitbaju Qatalog × Sewa Kebaya Padang?",
     a: "Pilih busana yang Anda suka di katalog, klik untuk melihat detail & foto, lalu klik tombol hijau WhatsApp Admin Fast 1 atau Admin Fast 2 (atau salin link produknya). Format pesan + link produk otomatis terisi agar admin langsung memberi info harga & ketersediaan."
   },
   {
