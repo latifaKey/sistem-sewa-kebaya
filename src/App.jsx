@@ -30,7 +30,7 @@ import { INITIAL_KEBAYA_LIST } from './data/kebayaData';
 import { INITIAL_FINANCE_ENTRIES, STUDIO_CONFIG } from './data/studioData';
 
 const STORAGE_KEYS = {
-  config: 'jahitbaju_qatalog_config_v8',
+  config: 'jahitbaju_qatalog_config_v9',
   kebayas: 'jahitbaju_qatalog_kebayas_v6',
   finance: 'qatalog_kebaya_padang_finance_v1',
   auth: 'qatalog_kebaya_padang_admin_auth_v2'
