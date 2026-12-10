@@ -10,7 +10,6 @@ import { HeroBanner } from './components/storefront/HeroBanner';
 import {
   AdvantagesSection,
   FeaturedCatalogSection,
-  TestimonialsSection,
   FaqAndLocationSection
 } from './components/storefront/HomeSections';
 import { HowToRentView } from './components/storefront/HowToRentView';
@@ -421,10 +420,6 @@ export default function App() {
                     onSelectKebaya={handleSelectKebaya}
                     onOpenFullCatalog={handleOpenFullCatalog}
                   />
-                </RevealOnScroll>
-
-                <RevealOnScroll>
-                  <TestimonialsSection studioConfig={studioConfig} />
                 </RevealOnScroll>
 
                 <RevealOnScroll>

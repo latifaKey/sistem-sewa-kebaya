@@ -8,7 +8,6 @@ import {
   ArrowRight,
   Eye,
   MapPin,
-  Star,
   ChevronDown,
   ChevronLeft,
   ChevronRight,
@@ -18,7 +17,6 @@ import {
 } from 'lucide-react';
 import {
   INITIAL_FAQS,
-  INITIAL_TESTIMONIALS,
   STUDIO_CONFIG
 } from '../../data/studioData';
 
@@ -570,53 +568,6 @@ export function FeaturedCatalogSection({
           <p className="text-[11px] text-stone-400">
             Filter kategori acara, ukuran LD, &amp; cari nama kebaya.
           </p>
-        </div>
-      </div>
-    </section>
-  );
-}
-
-export function TestimonialsSection({ studioConfig = STUDIO_CONFIG }) {
-  return (
-    <section className="py-14 sm:py-20 bg-[#FAF6F7]">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center max-w-2xl mx-auto mb-10">
-          <span className="inline-block text-[11px] font-bold uppercase tracking-widest text-[#7A1C30] bg-white border border-[#E5C3CE] px-3.5 py-1 rounded-full mb-3">
-            Testimoni Penyewa
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl font-bold text-stone-900">
-            CERITA PELANGGAN {studioConfig.name.toUpperCase()}
-          </h2>
-          <p className="text-xs sm:text-sm text-stone-500 mt-2">
-            Dipercaya pengantin &amp; penyewa busana adat Minang, kebaya akad, hingga wisuda di Padang dan luar kota.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {INITIAL_TESTIMONIALS.map((t) => (
-            <div
-              key={t.id}
-              className="bg-white rounded-3xl p-6 border border-[#ECD9DF] shadow-2xs flex flex-col justify-between space-y-4"
-            >
-              <div className="space-y-3">
-                <div className="flex items-center gap-0.5 text-amber-500">
-                  {[0, 1, 2, 3, 4].map((idx) => (
-                    <Star key={idx} className="w-3.5 h-3.5 fill-amber-400 text-amber-400" />
-                  ))}
-                </div>
-                <p className="text-xs text-stone-600 leading-relaxed italic">
-                  &ldquo;{t.quote}&rdquo;
-                </p>
-              </div>
-              <div className="pt-3 border-t border-stone-100">
-                <p className="font-serif text-base font-bold text-stone-900">{t.name}</p>
-                <p className="text-[11px] text-stone-500">{t.event}</p>
-                <span className="inline-block mt-1.5 px-2.5 py-0.5 rounded-full bg-[#FAF0F3] text-[#7A1C30] text-[10px] font-semibold">
-                  {t.kebaya}
-                </span>
-              </div>
-            </div>
-          ))}
         </div>
       </div>
     </section>
